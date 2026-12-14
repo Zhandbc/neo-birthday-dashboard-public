@@ -109,6 +109,29 @@ jobs:
           page = b''.join(baseline[op[0]:op[1]] if isinstance(op, list) else base64.b64decode(op) for op in changes)
           if sha(page) != '0564ce6f184430084541ca48e30dcf7e2af3d101e7175619974cdc4d0acb3122':
               raise SystemExit('The output does not match the approved redacted file.')
+          scene_update = """
+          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
+          """
+          scene_changes = json.loads(lzma.decompress(base64.b64decode(scene_update)))
+          page = b''.join(page[op[0]:op[1]] if isinstance(op, list) else base64.b64decode(op) for op in scene_changes)
+          if sha(page) != '1e548660fd6cf3c7e313b0e01fe84f265fb2e28a13f882ac069243df08848c66':
+              raise SystemExit('The scene grouping differs from the verified redacted version.')
           site = Path('_site')
           site.mkdir(exist_ok=True)
           (site / 'index.html').write_bytes(page)
